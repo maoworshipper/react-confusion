@@ -1,17 +1,16 @@
-import React from 'react';
-import { Card, CardImg, CardText, CardBody,
-    CardTitle, CardSubtitle} from 'reactstrap';
+import { Card } from 'react-bootstrap';
+import { asset } from '../shared/asset';
 
 function RenderCard({item}) {
 
     return(
         <Card>
-            <CardImg src={item.image} alt={item.name} />
-            <CardBody>
-            <CardTitle>{item.name}</CardTitle>
-            {item.designation ? <CardSubtitle>{item.designation}</CardSubtitle> : null }
-            <CardText>{item.description}</CardText>
-            </CardBody>
+            <Card.Img variant="top" src={asset(item.image)} alt={item.name} />
+            <Card.Body>
+            <Card.Title>{item.name}</Card.Title>
+            {item.designation ? <Card.Subtitle className="mb-2 text-body-secondary">{item.designation}</Card.Subtitle> : null }
+            <Card.Text>{item.description}</Card.Text>
+            </Card.Body>
         </Card>
     );
 

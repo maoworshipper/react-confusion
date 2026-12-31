@@ -1,29 +1,17 @@
-import React from "react";
-import {
-  Breadcrumb,
-  BreadcrumbItem,
-  Card,
-  CardImg,
-  CardImgOverlay,
-  CardTitle,
-  CardBody,
-  CardHeader,
-  CardSubtitle,
-  CardText,
-  Media,
-} from "reactstrap";
-import { Link } from "react-router-dom";
+import { Breadcrumb, Card } from 'react-bootstrap';
+import { Link } from 'react-router';
+import { asset } from '../shared/asset';
 
 function RenderLeader({ leader }) {
   return (
     <div className="row p-4">
     <div className="col-sm-3 p-4">
-      <CardImg width="100%" src={leader.image} alt={leader.name} />
+      <img className="img-fluid" src={asset(leader.image)} alt={leader.name} />
       </div>
       <div className="col-sm-9">
-        <CardTitle className="my-4">{leader.name}</CardTitle>
-      <CardSubtitle className="my-4">{leader.designation}</CardSubtitle>
-      <CardText>{leader.description}</CardText>
+        <h5 className="my-4">{leader.name}</h5>
+      <h6 className="my-4 text-body-secondary">{leader.designation}</h6>
+      <p>{leader.description}</p>
       </div>
       </div>
   );
@@ -31,17 +19,17 @@ function RenderLeader({ leader }) {
 
 function About(props) {
   const leaders = props?.leaders?.map((leader) => {
-    return <RenderLeader leader={leader} />;
+    return <RenderLeader key={leader.id} leader={leader} />;
   });
 
   return (
     <div className="container">
       <div className="row">
-        <Breadcrumb>
-          <BreadcrumbItem>
-            <Link to="/home">Home</Link>
-          </BreadcrumbItem>
-          <BreadcrumbItem active>About Us</BreadcrumbItem>
+        <Breadcrumb className="col-12">
+          <Breadcrumb.Item linkAs={Link} linkProps={{ to: '/home' }}>
+            Home
+          </Breadcrumb.Item>
+          <Breadcrumb.Item active>About Us</Breadcrumb.Item>
         </Breadcrumb>
         <div className="col-12">
           <h3>About Us</h3>
@@ -68,10 +56,10 @@ function About(props) {
         </div>
         <div className="col-12 col-md-5">
           <Card>
-            <CardHeader className="bg-primary text-white">
+            <Card.Header className="bg-primary text-white">
               Facts At a Glance
-            </CardHeader>
-            <CardBody>
+            </Card.Header>
+            <Card.Body>
               <dl className="row p-1">
                 <dt className="col-6">Started</dt>
                 <dd className="col-6">3 Feb. 2013</dd>
@@ -82,14 +70,14 @@ function About(props) {
                 <dt className="col-6">Employees</dt>
                 <dd className="col-6">40</dd>
               </dl>
-            </CardBody>
+            </Card.Body>
           </Card>
         </div>
         <div className="col-12">
           <Card>
-            <CardBody className="bg-faded">
+            <Card.Body className="bg-light">
               <blockquote className="blockquote">
-                <p className="mb-0">
+                <p>
                   You better cut the pizza in four pieces because I'm not hungry
                   enough to eat six.
                 </p>
@@ -101,7 +89,7 @@ function About(props) {
                   </cite>
                 </footer>
               </blockquote>
-            </CardBody>
+            </Card.Body>
           </Card>
         </div>
       </div>
@@ -110,7 +98,7 @@ function About(props) {
           <h2>Corporate Leadership</h2>
         </div>
         <div className="col-12">
-          <Media list>{leaders}</Media>
+          {leaders}
         </div>
       </div>
     </div>
