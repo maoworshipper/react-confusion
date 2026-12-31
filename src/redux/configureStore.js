@@ -1,11 +1,18 @@
-import {createStore} from 'redux';
-import { Reducer, initialState } from './reducer'
+import { configureStore } from '@reduxjs/toolkit';
+import { DISHES } from '../shared/dishes';
+import { COMMENTS } from '../shared/comments';
+import { PROMOTIONS } from '../shared/promotions';
+import { LEADERS } from '../shared/leaders';
 
-export const ConfigureStore = () => {
-    const store = createStore(
-        Reducer, // reducer
-        initialState, // our initialState
-    );
+// Datos estáticos: cada porción del estado devuelve siempre su valor inicial
+const fixed = (value) => (state = value) => state;
 
-    return store;
-}
+export const ConfigureStore = () =>
+  configureStore({
+    reducer: {
+      dishes: fixed(DISHES),
+      comments: fixed(COMMENTS),
+      promotions: fixed(PROMOTIONS),
+      leaders: fixed(LEADERS),
+    },
+  });

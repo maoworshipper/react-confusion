@@ -1,7 +1,6 @@
-import React from 'react';
-import { Link } from 'react-router-dom';
+import { Link } from 'react-router';
 
-function Footer(props){
+function Footer(){
     return(
         <div className="footer">
             <div className="container">
@@ -12,7 +11,7 @@ function Footer(props){
                             <li><Link to="/home">Home</Link></li>
                             <li><Link to="/aboutus">About Us</Link></li>
                             <li><Link to="/menu">Menu</Link></li>
-                            <li><Link to="/contact">Contact</Link></li>
+                            <li><Link to="/contactus">Contact</Link></li>
                         </ul>
                     </div>
                     <div className="col-7 col-sm-5">
@@ -40,7 +39,7 @@ function Footer(props){
                 </div>
                 <div className="row justify-content-center">             
                     <div className="col-auto">
-                        <p>© Copyright 2018 Ristorante Con Fusion</p>
+                        <p>© Copyright {new Date().getFullYear()} Ristorante Con Fusion</p>
                     </div>
                 </div>
             </div>

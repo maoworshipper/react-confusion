@@ -1,14 +1,13 @@
-import React, { Component } from 'react';
-import { Breadcrumb, BreadcrumbItem, Button, Form, FormGroup, Label, Input, Col } from 'reactstrap';
-import { Link } from 'react-router-dom';
+import { Breadcrumb } from 'react-bootstrap';
+import { Link } from 'react-router';
 
 function Contact(props) {
     return(
         <div className="container">
         <div className="row">
-                <Breadcrumb>
-                    <BreadcrumbItem><Link to="/home">Home</Link></BreadcrumbItem>
-                    <BreadcrumbItem active>Contact Us</BreadcrumbItem>
+                <Breadcrumb className="col-12">
+                    <Breadcrumb.Item linkAs={Link} linkProps={{ to: '/home' }}>Home</Breadcrumb.Item>
+                    <Breadcrumb.Item active>Contact Us</Breadcrumb.Item>
                 </Breadcrumb>
                 <div className="col-12">
                     <h3>Contact Us</h3>

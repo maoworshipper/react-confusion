@@ -1,16 +1,15 @@
-import React from 'react';
-import { Card, CardImg, CardImgOverlay,
-    CardTitle, Breadcrumb, BreadcrumbItem } from 'reactstrap';
-import { Link } from 'react-router-dom';
+import { Card, Breadcrumb } from 'react-bootstrap';
+import { Link } from 'react-router';
+import { asset } from '../shared/asset';
 
-    function RenderMenuItem ({dish, onClick}) {
+    function RenderMenuItem ({dish}) {
         return (
             <Card>
                 <Link to={`/menu/${dish.id}`} >
-                    <CardImg width="100%" src={dish.image} alt={dish.name} />
-                    <CardImgOverlay>
-                        <CardTitle>{dish.name}</CardTitle>
-                    </CardImgOverlay>
+                    <Card.Img width="100%" src={asset(dish.image)} alt={dish.name} />
+                    <Card.ImgOverlay>
+                        <Card.Title>{dish.name}</Card.Title>
+                    </Card.ImgOverlay>
                 </Link>
             </Card>
         );
@@ -20,7 +19,7 @@ const Menu = (props) => {
     const menu = props.dishes.map((dish) => {
         return (
             <div key={dish.id} className="col-12 col-md-5 m-1">
-                <RenderMenuItem dish={dish} onClick={props.onClick} />
+                <RenderMenuItem dish={dish} />
             </div>
         );
     });
@@ -28,9 +27,9 @@ const Menu = (props) => {
     return (
         <div className="container">
             <div className="row">
-                <Breadcrumb>
-                    <BreadcrumbItem><Link to="/home">Home</Link></BreadcrumbItem>
-                    <BreadcrumbItem active>Menu</BreadcrumbItem>
+                <Breadcrumb className="col-12">
+                    <Breadcrumb.Item linkAs={Link} linkProps={{ to: '/home' }}>Home</Breadcrumb.Item>
+                    <Breadcrumb.Item active>Menu</Breadcrumb.Item>
                 </Breadcrumb>
                 <div className="col-12">
                     <h3>Menu</h3>
